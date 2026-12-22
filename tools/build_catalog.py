@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build docs/07-catalog.md and docs/06-frameworks.md from live GitHub data.
+"""Refresh the framework and catalog blocks of README.md from live GitHub data.
 
 Needs an authenticated `gh` CLI. Standard library only.
 """
@@ -105,6 +105,15 @@ def read_batch(repos, body):
     return {repo: body["data"].get(f"r{i}") for i, repo in enumerate(repos)}
 
 
+def replace_block(text, name, body):
+    start, end = f"<!-- {name}:start -->\n", f"<!-- {name}:end -->"
+    head, found_start, rest = text.partition(start)
+    _, found_end, tail = rest.partition(end)
+    if not found_start or not found_end:
+        raise RuntimeError(f"README markers for {name!r} are missing")
+    return head + start + body + end + tail
+
+
 def fetch_statuses(repos):
     fields = ("isArchived stargazerCount licenseInfo{spdxId} "
               "defaultBranchRef{target{... on Commit{committedDate}}}")
@@ -133,9 +142,9 @@ def render_catalog(entries, statuses, today):
         group = (entry["lang"], entry["category"])
         if group != seen:
             if seen is None or seen[0] != group[0]:
-                lines += ["", f"## {group[0]}"]
+                lines += ["", f"### {group[0]}"]
             if group[1]:
-                lines += ["", f"### {CATEGORIES.get(group[1], group[1])}"]
+                lines += ["", f"#### {CATEGORIES.get(group[1], group[1])}"]
             lines.append("")
             seen = group
         note = " ⚠️"
@@ -152,7 +161,7 @@ def render_frameworks(rows, statuses, today):
     for row_section, name, repo, desc in rows:
         if row_section != section:
             section = row_section
-            lines += ["", f"## {section}", "",
+            lines += ["", f"### {section}", "",
                       "| Инструмент | Что это | ⭐ | Лицензия | Последний коммит | Активность |",
                       "|---|---|---|---|---|---|"]
         status = statuses.get(repo)
@@ -183,19 +192,18 @@ def main():
     if not entries or not kept:
         raise RuntimeError("source parsed to nothing, refusing to overwrite the catalog")
 
-    head = (f"# Полный каталог по языкам\n\n"
-            f"Собрано {today} из [awesome-machine-learning](https://github.com/josephmisiti/awesome-machine-learning) "
+    head = (f"Собрано {today} из [awesome-machine-learning](https://github.com/josephmisiti/awesome-machine-learning) "
             f"(названия и ссылки; описания не копировались). Оставлено {kept} из {len(entries)} записей: убраны помеченные Deprecated, архивные, "
             f"удалённые репозитории и те, где не было коммитов больше {STALE_DAYS // 365} лет. "
             f"⚠️ — не репозиторий GitHub, живость не проверялась.\n")
     catalog = head + catalog
-    head = (f"# Фреймворки и инструменты\n\n"
-            f"Отобранное вручную. Звёзды, лицензия, дата последнего коммита и активность взяты из GitHub API {today}. "
+    head = (f"Отобранное вручную. Звёзды, лицензия, дата последнего коммита и активность взяты из GitHub API {today}. "
             f"Лицензию перед использованием в продукте "
             f"проверяйте в самом репозитории: у весов моделей она часто отличается от лицензии кода.\n")
     frameworks = head + render_frameworks(rows, statuses, today)
-    (ROOT / "docs/06-frameworks.md").write_text(frameworks, encoding="utf-8")
-    (ROOT / "docs/07-catalog.md").write_text(catalog, encoding="utf-8")
+    readme = ROOT / "README.md"
+    text = replace_block(readme.read_text(encoding="utf-8"), "frameworks", frameworks)
+    readme.write_text(replace_block(text, "catalog", catalog), encoding="utf-8")
     print(f"catalog: {kept}/{len(entries)} entries, curated: {len(rows)} tools")
 
 

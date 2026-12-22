@@ -113,6 +113,19 @@ class RenderTest(unittest.TestCase):
         self.assertNotIn("Not on GitHub.", page)
 
 
+class ReadmeBlockTest(unittest.TestCase):
+    TEXT = "intro\n<!-- x:start -->\nold\n<!-- x:end -->\noutro\n"
+
+    def test_only_the_marked_block_is_replaced(self):
+        self.assertEqual(bc.replace_block(self.TEXT, "x", "new \\1\n"),
+                         "intro\n<!-- x:start -->\nnew \\1\n<!-- x:end -->\noutro\n")
+
+    def test_missing_marker_aborts_instead_of_losing_text(self):
+        for text in ("no markers", "<!-- x:start -->\nonly start"):
+            with self.assertRaises(RuntimeError):
+                bc.replace_block(text, "x", "new")
+
+
 class GraphqlTest(unittest.TestCase):
     def test_missing_repo_is_reported_as_none(self):
         body = {
