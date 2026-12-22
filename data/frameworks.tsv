@@ -1,0 +1,126 @@
+Данные и вычисления	NumPy	numpy/numpy	Массивы и линейная алгебра, основа всего стека
+Данные и вычисления	SciPy	scipy/scipy	Научные вычисления: оптимизация, статистика, разреженные матрицы
+Данные и вычисления	pandas	pandas-dev/pandas	Табличные данные
+Данные и вычисления	Polars	pola-rs/polars	Быстрые датафреймы на Rust
+Данные и вычисления	DuckDB	duckdb/duckdb	SQL-аналитика внутри процесса
+Данные и вычисления	Apache Arrow	apache/arrow	Колоночный формат обмена данными
+Данные и вычисления	Apache Spark	apache/spark	Распределённая обработка больших данных
+Данные и вычисления	Dask	dask/dask	Параллельный pandas/NumPy
+Визуализация	Matplotlib	matplotlib/matplotlib	Базовые графики
+Визуализация	seaborn	mwaskom/seaborn	Статистические графики
+Визуализация	Plotly	plotly/plotly.py	Интерактивные графики
+Классический ML	scikit-learn	scikit-learn/scikit-learn	Стандарт для классических алгоритмов, начинать отсюда
+Классический ML	XGBoost	dmlc/xgboost	Градиентный бустинг
+Классический ML	LightGBM	lightgbm-org/LightGBM	Быстрый бустинг для больших таблиц
+Классический ML	CatBoost	catboost/catboost	Бустинг с хорошей работой по категориальным признакам
+Классический ML	statsmodels	statsmodels/statsmodels	Статистические модели и тесты
+Классический ML	cuML	NVIDIA/cuml	Классический ML на GPU
+Классический ML	H2O	h2oai/h2o-3	Распределённый ML и AutoML
+AutoML и подбор параметров	Optuna	optuna/optuna	Подбор гиперпараметров
+AutoML и подбор параметров	AutoGluon	autogluon/autogluon	AutoML для таблиц, текста, картинок
+AutoML и подбор параметров	FLAML	microsoft/FLAML	Лёгкий AutoML
+Временные ряды	statsforecast	Nixtla/statsforecast	Быстрые статистические прогнозы
+Временные ряды	sktime	sktime/sktime	Единый интерфейс для временных рядов
+Временные ряды	Darts	unit8co/darts	Прогнозирование, от ARIMA до нейросетей
+Временные ряды	Prophet	meta/prophet	Прогноз с сезонностью
+Глубокое обучение	PyTorch	pytorch/pytorch	Основной фреймворк исследований и продакшена
+Глубокое обучение	TensorFlow	tensorflow/tensorflow	Фреймворк Google, много существующих продакшен-систем
+Глубокое обучение	Keras	keras-team/keras	Высокоуровневый API поверх JAX, TensorFlow, PyTorch
+Глубокое обучение	JAX	jax-ml/jax	Автодифференцирование и компиляция через XLA
+Глубокое обучение	Flax	google/flax	Нейросети на JAX
+Глубокое обучение	Lightning	Lightning-AI/pytorch-lightning	Цикл обучения для PyTorch без рутины
+Глубокое обучение	Accelerate	huggingface/accelerate	Один код для CPU, GPU и нескольких узлов
+Глубокое обучение	DeepSpeed	deepspeedai/DeepSpeed	Распределённое обучение больших моделей
+Глубокое обучение	Megatron-LM	NVIDIA/Megatron-LM	Обучение очень больших трансформеров
+Глубокое обучение	MLX	ml-explore/mlx	Массивы и обучение на Apple Silicon
+Глубокое обучение	tinygrad	tinygrad/tinygrad	Маленький фреймворк, удобно изучать устройство
+Глубокое обучение	Optax	google-deepmind/optax	Оптимизаторы для JAX
+Компьютерное зрение	OpenCV	opencv/opencv	Классическое зрение и обработка изображений
+Компьютерное зрение	torchvision	pytorch/vision	Модели, датасеты и аугментации для PyTorch
+Компьютерное зрение	timm	huggingface/pytorch-image-models	Сотни предобученных классификаторов
+Компьютерное зрение	Ultralytics YOLO	ultralytics/ultralytics	Детекция и сегментация; AGPL, для закрытых продуктов нужна коммерческая лицензия
+Компьютерное зрение	Detectron2	facebookresearch/detectron2	Детекция и сегментация
+Компьютерное зрение	SAM 2	facebookresearch/sam2	Сегментация «чего угодно» на фото и видео
+Текст и NLP	Transformers	huggingface/transformers	Главная библиотека предобученных моделей
+Текст и NLP	Tokenizers	huggingface/tokenizers	Быстрая токенизация
+Текст и NLP	Datasets	huggingface/datasets	Загрузка и обработка датасетов
+Текст и NLP	spaCy	explosion/spaCy	Промышленный NLP
+Текст и NLP	Sentence Transformers	huggingface/sentence-transformers	Эмбеддинги и реранкинг
+Текст и NLP	Natasha	natasha/natasha	NLP для русского языка: токены, морфология, NER
+Текст и NLP	DeepPavlov	deeppavlov/DeepPavlov	NLP-компоненты, в том числе для русского
+Аудио и речь	Whisper	openai/whisper	Распознавание речи, понимает русский
+Аудио и речь	faster-whisper	SYSTRAN/faster-whisper	Whisper быстрее и с меньшей памятью
+Аудио и речь	NeMo	NVIDIA-NeMo/Speech	Речевые и мультимодальные модели
+Аудио и речь	torchaudio	pytorch/audio	Аудио для PyTorch
+Аудио и речь	librosa	librosa/librosa	Анализ аудиосигналов
+Генеративные модели	Diffusers	huggingface/diffusers	Диффузионные модели: картинки, видео, звук
+Генеративные модели	ComfyUI	Comfy-Org/ComfyUI	Графовый интерфейс для генерации
+Дообучение LLM	PEFT	huggingface/peft	LoRA и другие экономные способы дообучения
+Дообучение LLM	TRL	huggingface/trl	SFT, DPO, RL-дообучение
+Дообучение LLM	Axolotl	axolotl-ai-cloud/axolotl	Дообучение по конфигу
+Дообучение LLM	Unsloth	unslothai/unsloth	Дообучение с меньшим расходом памяти
+Дообучение LLM	LLaMA-Factory	hiyouga/LlamaFactory	Дообучение многих моделей, есть веб-интерфейс
+Дообучение LLM	bitsandbytes	bitsandbytes-foundation/bitsandbytes	Квантование 8 и 4 бита
+Запуск моделей	vLLM	vllm-project/vllm	Высокопроизводительный сервер LLM
+Запуск моделей	SGLang	sgl-project/sglang	Сервер LLM и структурированная генерация
+Запуск моделей	TensorRT-LLM	NVIDIA/TensorRT-LLM	Оптимизированный инференс на GPU NVIDIA
+Запуск моделей	llama.cpp	ggml-org/llama.cpp	LLM на CPU и обычном железе, формат GGUF
+Запуск моделей	Ollama	ollama/ollama	Локальный запуск моделей одной командой
+Запуск моделей	TGI	huggingface/text-generation-inference	Сервер Hugging Face; для новых проектов смотрите vLLM или SGLang
+Запуск моделей	ONNX Runtime	microsoft/onnxruntime	Переносимый инференс
+Запуск моделей	OpenVINO	openvinotoolkit/openvino	Инференс на железе Intel
+Запуск моделей	ONNX	onnx/onnx	Открытый формат обмена моделями
+Запуск моделей	LiteLLM	BerriAI/litellm	Единый API к разным провайдерам LLM
+RAG и агенты	LangChain	langchain-ai/langchain	Компоненты для приложений на LLM
+RAG и агенты	LangGraph	langchain-ai/langgraph	Агенты как граф состояний
+RAG и агенты	LlamaIndex	run-llama/llama_index	Индексация документов и RAG
+RAG и агенты	Haystack	deepset-ai/haystack	Пайплайны поиска и RAG
+RAG и агенты	DSPy	stanfordnlp/dspy	Программирование и оптимизация промптов
+RAG и агенты	Pydantic AI	pydantic/pydantic-ai	Типизированные агенты на Python
+RAG и агенты	smolagents	huggingface/smolagents	Минималистичные агенты
+RAG и агенты	MCP	modelcontextprotocol/modelcontextprotocol	Открытый протокол подключения инструментов к моделям
+RAG и агенты	Outlines	dottxt-ai/outlines	Структурированный вывод по схеме
+RAG и агенты	CrewAI	crewAIInc/crewAI	Команды из нескольких агентов
+Векторный поиск	FAISS	facebookresearch/faiss	Библиотека поиска ближайших соседей
+Векторный поиск	pgvector	pgvector/pgvector	Векторы внутри PostgreSQL
+Векторный поиск	Qdrant	qdrant/qdrant	Векторная база данных
+Векторный поиск	Milvus	milvus-io/milvus	Векторная база для больших объёмов
+Векторный поиск	Weaviate	weaviate/weaviate	Векторная база с гибридным поиском
+Векторный поиск	Chroma	chroma-core/chroma	Простая векторная база для прототипов
+Оценка качества	lm-evaluation-harness	EleutherAI/lm-evaluation-harness	Бенчмарки для языковых моделей
+Оценка качества	Ragas	vibrantlabsai/ragas	Метрики для RAG
+Оценка качества	DeepEval	confident-ai/deepeval	Тесты для приложений на LLM
+Оценка качества	promptfoo	promptfoo/promptfoo	Сравнение промптов и моделей, red teaming
+Интерпретируемость	SHAP	shap/shap	Вклад признаков в предсказание
+Интерпретируемость	Captum	meta-pytorch/captum	Интерпретация моделей PyTorch
+MLOps	MLflow	mlflow/mlflow	Эксперименты и реестр моделей
+MLOps	Weights & Biases	wandb/wandb	Трекинг экспериментов, клиент открыт, сервер коммерческий
+MLOps	DVC	treeverse/dvc	Версии данных и моделей
+MLOps	Airflow	apache/airflow	Оркестрация пайплайнов
+MLOps	Prefect	PrefectHQ/prefect	Оркестрация на Python
+MLOps	Dagster	dagster-io/dagster	Оркестрация вокруг данных
+MLOps	Kubeflow Pipelines	kubeflow/pipelines	ML-пайплайны на Kubernetes
+MLOps	Ray	ray-project/ray	Распределённые вычисления, обучение и сервинг
+MLOps	BentoML	bentoml/BentoML	Упаковка моделей в сервисы
+MLOps	KServe	kserve/kserve	Сервинг моделей на Kubernetes
+MLOps	Feast	feast-dev/feast	Хранилище признаков
+MLOps	Evidently	evidentlyai/evidently	Мониторинг дрейфа и качества
+MLOps	Langfuse	langfuse/langfuse	Трассировка и наблюдаемость LLM-приложений
+MLOps	Metaflow	Netflix/metaflow	ML-пайплайны от ноутбука до облака
+Обучение с подкреплением	Gymnasium	Farama-Foundation/Gymnasium	Стандартные среды
+Обучение с подкреплением	Stable-Baselines3	DLR-RM/stable-baselines3	Готовые алгоритмы RL
+Обучение с подкреплением	CleanRL	vwxyzjn/cleanrl	Реализации RL в одном файле, для изучения
+Графы и рекомендации	PyTorch Geometric	pyg-team/pytorch_geometric	Графовые нейросети
+Графы и рекомендации	DGL	dmlc/dgl	Графовые нейросети
+Графы и рекомендации	TorchRec	meta-pytorch/torchrec	Большие рекомендательные системы
+Графы и рекомендации	Surprise	NicolasHug/Surprise	Классическая коллаборативная фильтрация
+Не только Python	ML.NET	dotnet/machinelearning	ML для .NET
+Не только Python	Smile	haifengl/smile	ML для JVM
+Не только Python	Deeplearning4j	deeplearning4j/deeplearning4j	Глубокое обучение для JVM
+Не только Python	Candle	huggingface/candle	Инференс на Rust
+Не только Python	Burn	tracel-ai/burn	Фреймворк глубокого обучения на Rust
+Не только Python	Flux.jl	FluxML/Flux.jl	Глубокое обучение на Julia
+Не только Python	TensorFlow.js	tensorflow/tfjs	ML в браузере и Node.js
+Не только Python	Transformers.js	huggingface/transformers.js	Модели Hugging Face в браузере
+Не только Python	mlpack	mlpack/mlpack	Быстрый ML на C++
+Не только Python	tidymodels	tidymodels/tidymodels	ML в R
