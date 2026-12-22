@@ -2,17 +2,19 @@
 
 ## TODO
 
-- [x] Разбор двух исходных репозиториев
-- [x] Генератор каталога с тестами
-- [x] Главы справочника на русском
-- [ ] Выбрать лицензию для этого репозитория (решает владелец)
-- [ ] Проверить ссылки не на GitHub в каталоге (⚠️)
+- [x] Analyse the two source repositories
+- [x] Catalog generator with tests
+- [x] Handbook chapters
+- [x] Translate everything into English
+- [ ] Choose a license for this repository (owner's call)
+- [ ] Check the non-GitHub links in the catalog (⚠️)
 
-## Журнал
+## Log
 
 ### 2026-12-22
 
-- Сделана первая версия, по указанию владельца прямо в `main`.
-- `wepe/MachineLearning` без лицензии: взят только набор тем.
-- В `awesome-machine-learning` файл `LICENSE` не содержит текста лицензии: взяты только названия и ссылки.
-- По просьбе владельца главы из `docs/` перенесены в один `README.md`.
+- First version made directly on `main`, as the owner asked.
+- `wepe/MachineLearning` has no license: only its set of topics was used.
+- The `LICENSE` file of `awesome-machine-learning` has no license text: only names and links were used.
+- The chapters from `docs/` were merged into a single `README.md` at the owner's request.
+- Translated from Russian into English at the owner's request; the Russian text is in git history.

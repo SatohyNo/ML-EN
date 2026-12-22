@@ -19,38 +19,6 @@ REPO = re.compile(r"^https?://(?:www\.)?github\.com/([\w.-]+)/([\w.-]+?)(?:\.git
 NOT_OWNERS = {"topics", "collections", "features", "apps", "marketplace", "sponsors", "orgs", "users"}
 NOT_LANGUAGES = {"Table of Contents", "Books", "Credits", "IMPORTANT NOTE ON PRs:", "Star History"}
 
-CATEGORIES = {
-    "General-Purpose Machine Learning": "Машинное обучение общего назначения",
-    "Computer Vision": "Компьютерное зрение",
-    "Computer vision": "Компьютерное зрение",
-    "Natural Language Processing": "Обработка естественного языка",
-    "Speech Recognition": "Распознавание речи",
-    "Data Analysis / Data Visualization": "Анализ и визуализация данных",
-    "Data Analysis": "Анализ данных",
-    "Data Visualization": "Визуализация данных",
-    "Data Manipulation | Data Analysis | Data Visualization": "Обработка, анализ и визуализация данных",
-    "Deep Learning": "Глубокое обучение",
-    "Neural Networks": "Нейронные сети",
-    "Spiking Neural Networks": "Импульсные нейросети",
-    "Reinforcement Learning": "Обучение с подкреплением",
-    "Reinforcement learning": "Обучение с подкреплением",
-    "Sequence Analysis": "Анализ последовательностей",
-    "Gesture Detection": "Распознавание жестов",
-    "Neurosymbolic AI": "Нейросимвольный ИИ",
-    "Spatial analysis and geometry": "Пространственный анализ и геометрия",
-    "Python Survival Analysis": "Анализ выживаемости",
-    "Federated Learning": "Федеративное обучение",
-    "Kaggle Competition Source Code": "Код решений Kaggle",
-    "Misc Scripts / iPython Notebooks / Codebases": "Скрипты, ноутбуки, кодовые базы",
-    "Development Tools": "Инструменты разработки",
-    "Demos and Scripts": "Демо и скрипты",
-    "Misc Stuff / Presentations": "Разное и презентации",
-    "Educational Tools": "Обучающие инструменты",
-    "Interop": "Интеграция",
-    "Misc": "Разное",
-    "Extra": "Дополнительно",
-}
-
 
 def parse(markdown, skipped=None):
     entries, lang, category = [], None, ""
@@ -90,9 +58,9 @@ def alive(status, today):
 def facts(status):
     info = status.get("licenseInfo")
     if not info:
-        license_id = "не определена"
+        license_id = "not detected"
     else:
-        license_id = "см. репо" if info["spdxId"] == "NOASSERTION" else info["spdxId"]
+        license_id = "see repo" if info["spdxId"] == "NOASSERTION" else info["spdxId"]
     stars = status["stargazerCount"]
     return (f"{stars / 1000:.1f}k" if stars >= 1000 else str(stars)), license_id
 
@@ -144,7 +112,7 @@ def render_catalog(entries, statuses, today):
             if seen is None or seen[0] != group[0]:
                 lines += ["", f"### {group[0]}"]
             if group[1]:
-                lines += ["", f"#### {CATEGORIES.get(group[1], group[1])}"]
+                lines += ["", f"#### {group[1]}"]
             lines.append("")
             seen = group
         note = " ⚠️"
@@ -162,7 +130,7 @@ def render_frameworks(rows, statuses, today):
         if row_section != section:
             section = row_section
             lines += ["", f"### {section}", "",
-                      "| Инструмент | Что это | ⭐ | Лицензия | Последний коммит | Активность |",
+                      "| Tool | What it is | ⭐ | License | Last commit | Activity |",
                       "|---|---|---|---|---|---|"]
         status = statuses.get(repo)
         if not status:
@@ -170,7 +138,7 @@ def render_frameworks(rows, statuses, today):
         stars, license_id = facts(status)
         branch = status["defaultBranchRef"]
         committed = branch["target"]["committedDate"][:10] if branch else "—"
-        state = "в архиве" if status["isArchived"] else "жив" if alive(status, today) else "нет коммитов 2+ года"
+        state = "archived" if status["isArchived"] else "active" if alive(status, today) else "no commits for 2+ years"
         lines.append(f"| [{name}](https://github.com/{repo}) | {desc} | "
                      f"{stars} | {license_id} | {committed} | {state} |")
     return "\n".join(lines) + "\n"
@@ -192,14 +160,14 @@ def main():
     if not entries or not kept:
         raise RuntimeError("source parsed to nothing, refusing to overwrite the catalog")
 
-    head = (f"Собрано {today} из [awesome-machine-learning](https://github.com/josephmisiti/awesome-machine-learning) "
-            f"(названия и ссылки; описания не копировались). Оставлено {kept} из {len(entries)} записей: убраны помеченные Deprecated, архивные, "
-            f"удалённые репозитории и те, где не было коммитов больше {STALE_DAYS // 365} лет. "
-            f"⚠️ — не репозиторий GitHub, живость не проверялась.\n")
+    head = (f"Collected {today} from [awesome-machine-learning](https://github.com/josephmisiti/awesome-machine-learning) "
+            f"(names and links; descriptions were not copied). Kept {kept} of {len(entries)} entries: removed those "
+            f"marked Deprecated, archived or deleted repositories, and those with no commits for over "
+            f"{STALE_DAYS // 365} years. ⚠️ means not a GitHub repository, so activity was not checked.\n")
     catalog = head + catalog
-    head = (f"Отобранное вручную. Звёзды, лицензия, дата последнего коммита и активность взяты из GitHub API {today}. "
-            f"Лицензию перед использованием в продукте "
-            f"проверяйте в самом репозитории: у весов моделей она часто отличается от лицензии кода.\n")
+    head = (f"Selected by hand. Stars, license, last commit date and activity come from the GitHub API on {today}. "
+            f"Check the license in the repository itself before using a tool in a product: model weights often have "
+            f"a different license than the code.\n")
     frameworks = head + render_frameworks(rows, statuses, today)
     readme = ROOT / "README.md"
     text = replace_block(readme.read_text(encoding="utf-8"), "frameworks", frameworks)

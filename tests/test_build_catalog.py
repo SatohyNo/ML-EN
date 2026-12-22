@@ -57,15 +57,15 @@ class FactsTest(unittest.TestCase):
         self.assertEqual(bc.facts({**status(), "stargazerCount": 7})[0], "7")
 
     def test_undetected_license_differs_from_unrecognised_one(self):
-        self.assertEqual(bc.facts({**status(), "licenseInfo": None})[1], "не определена")
-        self.assertEqual(bc.facts({**status(), "licenseInfo": {"spdxId": "NOASSERTION"}})[1], "см. репо")
+        self.assertEqual(bc.facts({**status(), "licenseInfo": None})[1], "not detected")
+        self.assertEqual(bc.facts({**status(), "licenseInfo": {"spdxId": "NOASSERTION"}})[1], "see repo")
 
 
 class FrameworksTest(unittest.TestCase):
     def test_table_shows_last_commit_date_and_state(self):
         rows = [("ML", "Old", "o/old", "desc")]
         page = bc.render_frameworks(rows, {"o/old": status("2020-01-01T00:00:00Z")}, TODAY)
-        self.assertIn("| desc | 1.5k | MIT | 2020-01-01 | нет коммитов 2+ года |", page)
+        self.assertIn("| desc | 1.5k | MIT | 2020-01-01 | no commits for 2+ years |", page)
 
     def test_unknown_curated_repo_aborts(self):
         with self.assertRaises(RuntimeError):
